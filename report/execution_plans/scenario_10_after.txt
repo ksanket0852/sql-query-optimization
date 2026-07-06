@@ -1,0 +1,4 @@
+Seq Scan on customer_sales_summary  (cost=0.00..1416.53 rows=90453 width=12) (actual time=0.004..4.228 rows=90453 loops=1)
+  Buffers: shared hit=512
+Planning Time: 0.022 ms
+Execution Time: 6.645 ms

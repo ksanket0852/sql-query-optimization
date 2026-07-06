@@ -1,0 +1,10 @@
+Gather  (cost=1000.00..72495.09 rows=25001 width=31) (actual time=0.195..394.273 rows=1254181 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=1349 read=36395
+  ->  Parallel Seq Scan on sales  (cost=0.00..68994.99 rows=10417 width=31) (actual time=0.026..354.290 rows=418060 loops=3)
+        Filter: (EXTRACT(year FROM order_date) = '2024'::numeric)
+        Rows Removed by Filter: 1248606
+        Buffers: shared hit=1349 read=36395
+Planning Time: 0.053 ms
+Execution Time: 440.129 ms

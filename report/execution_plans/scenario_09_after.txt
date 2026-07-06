@@ -1,0 +1,10 @@
+WindowAgg  (cost=0.43..339220.59 rows=5000038 width=40) (actual time=4.156..14334.502 rows=5000000 loops=1)
+  Buffers: shared hit=2137801 read=2849752
+  ->  Index Scan using idx_sales_customer_orderdate on sales  (cost=0.43..251719.92 rows=5000038 width=15) (actual time=4.118..11101.566 rows=5000000 loops=1)
+        Buffers: shared hit=2137801 read=2849752
+Planning Time: 0.079 ms
+JIT:
+  Functions: 8
+  Options: Inlining false, Optimization false, Expressions true, Deforming true
+  Timing: Generation 0.519 ms, Inlining 0.000 ms, Optimization 0.225 ms, Emission 3.871 ms, Total 4.615 ms
+Execution Time: 14514.308 ms

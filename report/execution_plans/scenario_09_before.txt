@@ -1,0 +1,14 @@
+WindowAgg  (cost=815006.85..915010.03 rows=5000159 width=40) (actual time=2673.780..5297.144 rows=5000000 loops=1)
+  Buffers: shared hit=2565 read=35179, temp read=31008 written=31089
+  ->  Sort  (cost=815006.85..827507.24 rows=5000159 width=15) (actual time=2673.739..3223.101 rows=5000000 loops=1)
+        Sort Key: customer_id, order_date
+        Sort Method: external merge  Disk: 124040kB
+        Buffers: shared hit=2565 read=35179, temp read=31008 written=31089
+        ->  Seq Scan on sales  (cost=0.00..87745.59 rows=5000159 width=15) (actual time=49.803..509.252 rows=5000000 loops=1)
+              Buffers: shared hit=2565 read=35179
+Planning Time: 0.213 ms
+JIT:
+  Functions: 8
+  Options: Inlining true, Optimization true, Expressions true, Deforming true
+  Timing: Generation 0.497 ms, Inlining 3.884 ms, Optimization 27.101 ms, Emission 18.781 ms, Total 50.263 ms
+Execution Time: 5456.924 ms

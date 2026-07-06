@@ -1,0 +1,9 @@
+Bitmap Heap Scan on sales  (cost=6.47..995.90 rows=263 width=31) (actual time=0.018..0.034 rows=10 loops=1)
+  Recheck Cond: (customer_id = 25000)
+  Heap Blocks: exact=10
+  Buffers: shared hit=13
+  ->  Bitmap Index Scan on idx_sales_customer_orderdate  (cost=0.00..6.41 rows=263 width=0) (actual time=0.013..0.013 rows=10 loops=1)
+        Index Cond: (customer_id = 25000)
+        Buffers: shared hit=3
+Planning Time: 0.082 ms
+Execution Time: 0.054 ms

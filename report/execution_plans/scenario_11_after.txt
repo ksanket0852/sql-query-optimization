@@ -1,0 +1,4 @@
+Index Scan using idx_sales_orderdate_desc on sales  (cost=0.43..243205.91 rows=5000038 width=31) (actual time=0.067..10097.455 rows=5000000 loops=1)
+  Buffers: shared hit=1966920 read=2817984
+Planning Time: 0.061 ms
+Execution Time: 10315.151 ms

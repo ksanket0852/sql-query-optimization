@@ -1,0 +1,9 @@
+Bitmap Heap Scan on sales  (cost=5.11..261.82 rows=66 width=31) (actual time=0.132..0.673 rows=809 loops=1)
+  Recheck Cond: ((customer_id = 100) AND (order_date > '2025-01-01'::date))
+  Heap Blocks: exact=802
+  Buffers: shared hit=806
+  ->  Bitmap Index Scan on idx_sales_customer_orderdate  (cost=0.00..5.09 rows=66 width=0) (actual time=0.058..0.058 rows=809 loops=1)
+        Index Cond: ((customer_id = 100) AND (order_date > '2025-01-01'::date))
+        Buffers: shared hit=4
+Planning Time: 0.047 ms
+Execution Time: 0.705 ms

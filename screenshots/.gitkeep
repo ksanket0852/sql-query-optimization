@@ -1,0 +1,4 @@
+Optional: drop pgAdmin/DBeaver screenshots of execution plans here if you
+want a visual alongside the text-based evidence in report/execution_plans/.
+Not required — the real, measured EXPLAIN ANALYZE plans are already
+captured as text in report/execution_plans/*.txt.

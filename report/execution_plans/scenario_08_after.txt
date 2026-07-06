@@ -1,0 +1,9 @@
+Bitmap Heap Scan on customers  (cost=27.81..1030.35 rows=1130 width=44) (actual time=0.191..0.827 rows=1567 loops=1)
+  Filter: ((name)::text ~~ 'John%'::text)
+  Heap Blocks: exact=764
+  Buffers: shared hit=771
+  ->  Bitmap Index Scan on idx_customers_name  (cost=0.00..27.53 rows=1111 width=0) (actual time=0.093..0.093 rows=1567 loops=1)
+        Index Cond: (((name)::text ~>=~ 'John'::text) AND ((name)::text ~<~ 'Joho'::text))
+        Buffers: shared hit=7
+Planning Time: 0.052 ms
+Execution Time: 0.876 ms

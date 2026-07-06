@@ -1,0 +1,14 @@
+Gather Merge  (cost=377930.15..864090.75 rows=4166800 width=31) (actual time=830.866..1556.461 rows=5000000 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=3191 read=34667, temp read=50597 written=50696
+  ->  Sort  (cost=376930.12..382138.62 rows=2083400 width=31) (actual time=804.054..950.410 rows=1666667 loops=3)
+        Sort Key: order_date DESC
+        Sort Method: external merge  Disk: 68728kB
+        Buffers: shared hit=3191 read=34667, temp read=50597 written=50696
+        Worker 0:  Sort Method: external merge  Disk: 63704kB
+        Worker 1:  Sort Method: external merge  Disk: 70048kB
+        ->  Parallel Seq Scan on sales  (cost=0.00..58578.00 rows=2083400 width=31) (actual time=0.092..145.957 rows=1666667 loops=3)
+              Buffers: shared hit=3077 read=34667
+Planning Time: 0.044 ms
+Execution Time: 1719.594 ms

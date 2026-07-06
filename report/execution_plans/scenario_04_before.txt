@@ -1,0 +1,1 @@
+(client-side fetchall wall-clock timing — 500,000 rows returned per run)

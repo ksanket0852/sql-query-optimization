@@ -1,0 +1,3 @@
+Generated CSVs (customers.csv, products.csv, sales.csv) are not committed —
+they're regenerated locally via `python scripts/generate_data.py`. See the
+README's "Environment Setup" section.

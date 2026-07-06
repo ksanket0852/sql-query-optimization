@@ -1,0 +1,6 @@
+Seq Scan on customers  (cost=0.00..2191.00 rows=2472 width=44) (actual time=0.006..9.108 rows=3396 loops=1)
+  Filter: ((name)::text ~~ '%John%'::text)
+  Rows Removed by Filter: 96604
+  Buffers: shared hit=941
+Planning Time: 0.063 ms
+Execution Time: 9.219 ms

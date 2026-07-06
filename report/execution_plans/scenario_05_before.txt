@@ -1,0 +1,23 @@
+Finalize GroupAggregate  (cost=70307.72..71427.54 rows=4293 width=36) (actual time=634.571..751.284 rows=90453 loops=1)
+  Group Key: customer_id
+  Buffers: shared hit=1843 read=35915, temp read=2621 written=3679
+  ->  Gather Merge  (cost=70307.72..71309.49 rows=8586 width=36) (actual time=634.556..676.676 rows=182923 loops=1)
+        Workers Planned: 2
+        Workers Launched: 2
+        Buffers: shared hit=1843 read=35915, temp read=2621 written=3679
+        ->  Sort  (cost=69307.69..69318.43 rows=4293 width=36) (actual time=625.515..630.445 rows=60974 loops=3)
+              Sort Key: customer_id
+              Sort Method: external merge  Disk: 4768kB
+              Buffers: shared hit=1843 read=35915, temp read=2621 written=3679
+              Worker 0:  Sort Method: external merge  Disk: 4776kB
+              Worker 1:  Sort Method: external merge  Disk: 4792kB
+              ->  Partial HashAggregate  (cost=68995.00..69048.66 rows=4293 width=36) (actual time=538.484..597.833 rows=60974 loops=3)
+                    Group Key: customer_id
+                    Batches: 5  Memory Usage: 8241kB  Disk Usage: 3424kB
+                    Buffers: shared hit=1829 read=35915, temp read=829 written=1884
+                    Worker 0:  Batches: 5  Memory Usage: 8241kB  Disk Usage: 3416kB
+                    Worker 1:  Batches: 5  Memory Usage: 8241kB  Disk Usage: 3424kB
+                    ->  Parallel Seq Scan on sales  (cost=0.00..58578.00 rows=2083400 width=11) (actual time=0.019..119.669 rows=1666667 loops=3)
+                          Buffers: shared hit=1829 read=35915
+Planning Time: 0.240 ms
+Execution Time: 756.280 ms

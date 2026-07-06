@@ -1,0 +1,10 @@
+Gather  (cost=1000.00..64811.89 rows=254 width=31) (actual time=36.257..125.658 rows=10 loops=1)
+  Workers Planned: 2
+  Workers Launched: 2
+  Buffers: shared hit=1061 read=36683
+  ->  Parallel Seq Scan on sales  (cost=0.00..63786.49 rows=106 width=31) (actual time=48.449..120.652 rows=3 loops=3)
+        Filter: (customer_id = 25000)
+        Rows Removed by Filter: 1666663
+        Buffers: shared hit=1061 read=36683
+Planning Time: 0.044 ms
+Execution Time: 125.676 ms

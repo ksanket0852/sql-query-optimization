@@ -1,0 +1,6 @@
+Limit  (cost=0.43..5.30 rows=100 width=31) (actual time=0.009..0.058 rows=100 loops=1)
+  Buffers: shared hit=101
+  ->  Index Scan using idx_sales_orderdate_desc on sales  (cost=0.43..243205.91 rows=5000038 width=31) (actual time=0.009..0.052 rows=100 loops=1)
+        Buffers: shared hit=101
+Planning Time: 0.037 ms
+Execution Time: 0.065 ms

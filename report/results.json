@@ -1,0 +1,90 @@
+{
+  "runs_per_measurement": 3,
+  "scenarios": [
+    {
+      "id": 1,
+      "title": "Missing Index \u2014 Point Lookup on CustomerID",
+      "before_ms": 120.368,
+      "after_ms": 0.077,
+      "speedup_x": 1563.2
+    },
+    {
+      "id": 2,
+      "title": "Date Filtering \u2014 Sargable Range vs Function on Column",
+      "before_ms": 433.745,
+      "after_ms": 365.107,
+      "speedup_x": 1.2
+    },
+    {
+      "id": 3,
+      "title": "SELECT * vs Targeted Columns",
+      "before_ms": 1084.0736959999049,
+      "after_ms": 466.0924070001329,
+      "speedup_x": 2.3
+    },
+    {
+      "id": 4,
+      "title": "JOIN Column Pruning",
+      "before_ms": 2234.134708000056,
+      "after_ms": 857.742134000091,
+      "speedup_x": 2.6
+    },
+    {
+      "id": 5,
+      "title": "GROUP BY Aggregation With/Without an Index",
+      "before_ms": 786.624,
+      "after_ms": 950.262,
+      "speedup_x": 0.8
+    },
+    {
+      "id": 6,
+      "title": "Composite Index for a Multi-Column Filter",
+      "before_ms": 123.729,
+      "after_ms": 0.777,
+      "speedup_x": 159.2
+    },
+    {
+      "id": 7,
+      "title": "ORDER BY + LIMIT Satisfied by an Index (Pagination)",
+      "before_ms": 302.971,
+      "after_ms": 0.133,
+      "speedup_x": 2278.0
+    },
+    {
+      "id": 8,
+      "title": "LIKE Pattern Sargability",
+      "before_ms": 9.219,
+      "after_ms": 0.89,
+      "speedup_x": 10.4
+    },
+    {
+      "id": 9,
+      "title": "Window Function Ordering",
+      "before_ms": 5456.924,
+      "after_ms": 14749.093,
+      "speedup_x": 0.4
+    },
+    {
+      "id": 10,
+      "title": "Materialized View for Repeated Aggregation",
+      "before_ms": 762.798,
+      "after_ms": 6.645,
+      "speedup_x": 114.8
+    },
+    {
+      "id": 11,
+      "title": "BONUS: When an Index Hurts \u2014 Unfiltered Full-Table ORDER BY",
+      "before_ms": 1702.073,
+      "after_ms": 10559.965,
+      "speedup_x": 0.2
+    }
+  ],
+  "index_creation_ms": {
+    "CREATE INDEX IF NOT EXISTS idx_sales_customer ON sales (customer_id);": 2404.7525429998586,
+    "CREATE INDEX IF NOT EXISTS idx_sales_orderdate ON sales (order_date);": 2367.2229669998615,
+    "CREATE INDEX IF NOT EXISTS idx_sales_customer_orderdate ON sales (customer_id, order_date);": 3224.2513210001107,
+    "CREATE INDEX IF NOT EXISTS idx_sales_orderdate_desc ON sales (order_date DESC);": 2504.7844430000623,
+    "CREATE INDEX IF NOT EXISTS idx_customers_name ON customers (name text_pattern_ops);": 115.79756900005123,
+    "CREATE MATERIALIZED VIEW IF NOT EXISTS customer_sales_summary AS SELECT customer_id, SUM(sales_amount) AS total_spent FROM sales GROUP BY customer_id;": 931.7666500000996
+  }
+}
