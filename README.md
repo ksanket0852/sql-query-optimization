@@ -228,3 +228,4 @@ SQL-Query-Optimization/
   regression grows worse (it should — random I/O cost scales with table
   size, sequential I/O scales sub-linearly due to read-ahead).
 # enterprise-sales-dwh
+# sql-query-optimization
